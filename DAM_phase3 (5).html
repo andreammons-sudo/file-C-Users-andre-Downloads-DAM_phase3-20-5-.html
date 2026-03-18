@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAM Sport Fitness — Phase 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --purple:        #4B1F82;
+  --purple-deep:   #331060;
+  --purple-mid:    #6B3FAA;
+  --purple-pale:   #F0EAF9;
+  --orange:        #909090;
+  --orange-light:  #C8C8C8;
+  --orange-pale:   #F0F0F0;
+  --white:         #FFFFFF;
+  --off:           #F7F5F2;
+  --black:         #111111;
+  --dark:          #1A1520;
+  --mid:           #2C2040;
+  --muted:         #7B7080;
+  --border:        #E0DAE8;
+}
+
+body{
+  font-family:'Open Sans',sans-serif;
+  background:var(--off);
+  color:var(--black);
+  min-height:100vh;
+}
+
+/* ── LOGO / HERO ── */
+.hero{
+  background:#000000;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-stripe{
+  position:absolute;top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--purple) 0%,var(--purple-mid) 50%,#C8C8C8 100%);
+}
+.hero-inner{
+  max-width:900px;margin:0 auto;
+  padding:44px 28px 0;
+}
+.brand{
+  display:flex;align-items:center;gap:20px;
+  margin-bottom:28px;
+}
+.brand-logo{
+  display:flex;flex-direction:column;
+  line-height:1;
+  justify-content:center;
+}
+.brand-dam{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(52px,12vw,80px);
+  font-weight:900;
+  letter-spacing:-2px;
+  color:var(--purple);
+  line-height:.9;
+}
+.brand-dam span{color:var(--purple);}
+.brand-sport{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(13px,3vw,19px);
+  font-weight:700;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:var(--purple);
+  margin-top:4px;
+}
+.brand-divider{
+  width:1px;height:60px;
+  background:linear-gradient(180deg,#C8C8C8 0%,var(--purple) 100%);
+  margin-bottom:6px;
+  flex-shrink:0;
+  opacity:0.6;
+}
+.brand-right{padding-bottom:6px;}
+.phase-tag{
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--orange-light);
+  display:block;margin-bottom:6px;
+}
+.phase-headline{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(18px,4vw,26px);
+  font-weight:800;color:var(--white);
+  letter-spacing:.5px;
+}
+.phase-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;font-weight:300;}
+
+.hero-stats{
+  display:flex;flex-wrap:wrap;
+  justify-content:center;
+  border-top:1px solid rgba(255,255,255,.1);
+  margin-top:24px;
+  gap:0;
+}
+.h-stat{
+  padding:14px 18px;
+  border-right:1px solid rgba(255,255,255,.1);
+  text-align:center;
+  flex:1;
+  min-width:80px;
+}
+.h-stat:last-child{border-right:none;}
+.h-val{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800;color:var(--white);}
+.h-val span{color:var(--orange-light);}
+.h-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:3px;}
+
+.hero-bottom{height:5px;background:linear-gradient(90deg,var(--purple-deep),var(--purple),#C8C8C8);}
+
+/* ── NAV ── */
+.nav{
+  background:var(--mid);
+  display:flex;overflow-x:auto;
+  scrollbar-width:none;
+  justify-content:center;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.35);
+  padding:14px 20px;
+  border:none;background:none;cursor:pointer;
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+  transition:all .2s;
+  flex-shrink:0;
+}
+.nav-btn:hover{color:rgba(255,255,255,.7);}
+.nav-btn.active{color:var(--white);border-bottom-color:#C8C8C8;}
+
+/* ── PANELS ── */
+.panel{display:none;padding:28px 20px;max-width:900px;margin:0 auto;}
+.panel.active{display:block;}
+
+/* ── PAGE TITLES ── */
+.ptitle{
+  font-family:'Montserrat',sans-serif;
+  font-size:30px;font-weight:900;letter-spacing:-.5px;
+  color:var(--purple-deep);margin-bottom:4px;
+}
+.psub{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;}
+
+/* ── OVERVIEW DAY CARDS — CLICKABLE ── */
+.week-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(185px,1fr));
+  gap:12px;margin-bottom:28px;
+}
+.day-card{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:18px 16px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.day-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(75,31,130,.12);border-color:var(--purple-mid);}
+.day-card.rest-card{cursor:default;}
+.day-card.rest-card:hover{transform:none;box-shadow:none;border-color:var(--border);}
+.day-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.day-card.train::before{background:linear-gradient(90deg,var(--purple),#C8C8C8);}
+.day-card.rest-card::before{background:var(--border);}
+.day-card.group::before{background:var(--purple-mid);}
+.day-name{
+  font-family:'Montserrat',sans-serif;
+  font-size:22px;font-weight:900;letter-spacing:-.5px;
+  margin-bottom:4px;
+}
+.day-card.train .day-name{color:var(--purple);}
+.day-card.rest-card .day-name{color:var(--muted);}
+.day-card.group .day-name{color:var(--purple-mid);}
+.day-focus{font-size:13px;font-weight:700;color:var(--black);margin-bottom:3px;}
+.day-detail{font-size:11px;color:var(--muted);line-height:1.5;}
+.day-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:4px 10px;
+  border-radius:20px;margin-top:10px;
+}
+.pill-train{background:var(--purple-pale);color:var(--purple);}
+.pill-rest{background:#F0F4F0;color:#4a6a4a;}
+.pill-active{background:var(--orange-pale);color:var(--muted);}
+.pill-group{background:var(--purple-pale);color:var(--purple-mid);}
+.day-arrow{
+  position:absolute;bottom:14px;right:14px;
+  font-size:14px;color:var(--purple-mid);opacity:.5;
+}
+.day-card:hover .day-arrow{opacity:1;}
+
+/* ── PHASE RULES GRID ── */
+.rules-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;margin-bottom:28px;
+}
+.rule-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+}
+.rule-icon{font-size:22px;margin-bottom:8px;}
+.rule-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.rule-body{font-size:13px;color:var(--black);line-height:1.6;}
+.rule-body b{color:var(--orange);}
+
+/* ── PHILOSOPHY BLOCK ── */
+.philosophy{
+  background:var(--dark);border-radius:14px;
+  padding:22px 24px;margin-bottom:28px;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+@media(max-width:500px){.philosophy{grid-template-columns:1fr;}}
+.phil-label{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--orange-light);font-weight:700;margin-bottom:6px;
+}
+.phil-val{font-size:13px;color:rgba(255,255,255,.65);line-height:1.6;}
+
+/* ── SECTION DIVIDER LABEL ── */
+.slabel{
+  display:flex;align-items:center;gap:10px;
+  margin:24px 0 14px;
+}
+.slabel-line{flex:1;height:1px;background:var(--border);}
+.slabel-text{
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;
+}
+
+/* ── ALERT BANNERS ── */
+.alert{
+  border-left:3px solid;padding:12px 16px;
+  border-radius:0 10px 10px 0;margin-bottom:18px;
+  font-size:13px;line-height:1.6;
+}
+.alert-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:4px;}
+.alert-p{border-color:var(--purple);background:var(--purple-pale);color:var(--purple-deep);}
+.alert-p .alert-title{color:var(--purple);}
+.alert-o{border-color:#A0A0A0;background:#F0F0F0;color:#404040;}
+.alert-o .alert-title{color:#707070;}
+
+/* ── WARMUP ── */
+.wu-block{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.wu-header{
+  background:var(--purple);
+  padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.wu-header-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;color:var(--white);
+}
+.wu-header-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+.wu-rounds-badge{
+  margin-left:auto;
+  background:#A0A0A0;
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:1px;
+  padding:4px 12px;border-radius:20px;white-space:nowrap;
+  flex-shrink:0;
+}
+.wu-cue{
+  background:#F0F0F0;
+  border-bottom:1px solid var(--border);
+  padding:10px 18px;
+  font-size:12px;font-weight:600;color:#606060;
+  display:flex;align-items:center;gap:8px;
+}
+.wu-list{list-style:none;padding:6px 0;}
+.wu-row{
+  display:flex;align-items:center;gap:0;
+  padding:0;
+  border-bottom:1px solid var(--border);
+}
+.wu-row:last-child{border-bottom:none;}
+.wu-step{
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;font-weight:900;
+  color:var(--border);
+  width:44px;text-align:center;
+  flex-shrink:0;padding:14px 0;
+}
+.wu-divider{width:1px;background:var(--border);align-self:stretch;flex-shrink:0;}
+.wu-content{flex:1;padding:12px 16px;}
+.wu-ex{font-size:14px;font-weight:700;color:var(--black);}
+.wu-reps{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:800;
+  color:var(--orange);
+  margin-left:auto;padding:12px 16px;
+  flex-shrink:0;white-space:nowrap;
+}
+.wu-note{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── ROUND CARDS ── */
+.rounds{display:flex;flex-direction:column;gap:12px;margin-bottom:8px;}
+.rcard{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.rcard-head{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;cursor:pointer;
+  transition:background .15s;user-select:none;
+}
+.rcard-head:hover{background:#FAF8FC;}
+.rcard.open .rcard-head{border-bottom:1px solid var(--border);}
+.rcard-num{
+  font-family:'Montserrat',sans-serif;
+  font-size:28px;font-weight:900;color:var(--border);
+  line-height:1;flex-shrink:0;width:34px;
+}
+.rcard.open .rcard-num{color:var(--purple);}
+.rcard-info{flex:1;}
+.rcard-title{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:var(--black);}
+.rcard-meta{font-size:11px;color:var(--muted);margin-top:3px;}
+.rtag{font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:20px;flex-shrink:0;}
+.rtag-ss{background:var(--purple-pale);color:var(--purple);}
+.rtag-cx{background:var(--orange-pale);color:var(--orange);}
+.rtag-hv{background:#EEF2FF;color:#3340AA;}
+.rtag-fn{background:#FFF8E0;color:#7a5500;}
+.rtag-sp{background:#E8F8F0;color:#1a7048;}
+.chev{font-size:10px;color:var(--muted);transition:transform .2s;margin-left:6px;}
+.rcard.open .chev{transform:rotate(180deg);}
+.rcard-body{display:none;padding:14px 16px;}
+.rcard.open .rcard-body{display:block;}
+
+/* ── EX LIST ── */
+.exlist{list-style:none;}
+.exitem{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--border);}
+.exitem:last-child{border-bottom:none;}
+.exmarker{
+  width:26px;height:26px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:800;flex-shrink:0;margin-top:1px;
+}
+.mp{background:var(--purple-pale);color:var(--purple);}
+.mo{background:#F0F0F0;color:#606060;}
+.mg{background:#F4F4F4;color:#888888;}
+.mb{background:#EEF2FF;color:#3340AA;}
+.ex-body{flex:1;}
+.ex-name{font-size:13px;font-weight:700;color:var(--black);}
+.ex-detail{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.ex-note{font-size:10px;font-weight:700;color:var(--orange);margin-top:3px;}
+.ex-note.p{color:var(--purple);}
+.exbadge{
+  margin-left:auto;font-size:10px;font-weight:700;
+  padding:3px 9px;border-radius:20px;
+  background:var(--off);color:var(--muted);
+  white-space:nowrap;flex-shrink:0;align-self:flex-start;
+}
+.exbadge.hot{background:var(--purple-pale);color:var(--purple);}
+
+/* ── TIMER BAR ── */
+.timer-bar{
+  background:var(--dark);border-radius:8px;
+  padding:12px 16px;margin-top:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.timer-ico{font-size:18px;}
+.timer-lbl{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:1.5px;text-transform:uppercase;}
+.timer-val{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;color:#D0D0D0;}
+
+/* ── SPRINT TABLE ── */
+.sprint-table{width:100%;border-collapse:collapse;margin-top:4px;font-size:13px;}
+.sprint-table th{
+  font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  background:var(--purple-deep);color:rgba(255,255,255,.6);
+  padding:10px 12px;text-align:left;
+}
+.sprint-table th:first-child{border-radius:8px 0 0 0;}
+.sprint-table th:last-child{border-radius:0 8px 0 0;}
+.sprint-table td{padding:10px 12px;border-bottom:1px solid var(--border);background:var(--white);}
+.sprint-table tr:last-child td{border-bottom:none;}
+.sprint-table tr:last-child td:first-child{border-radius:0 0 0 8px;}
+.sprint-table tr:last-child td:last-child{border-radius:0 0 8px 0;}
+.sprint-table td.inc{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--purple);}
+.sprint-table td.spd{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--orange);}
+.sprint-rounds{
+  display:inline-flex;gap:4px;
+}
+.sprint-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--purple-pale);border:1.5px solid var(--purple-mid);
+}
+
+/* ── COACH BOX ── */
+.coach-box{
+  background:var(--dark);border-radius:14px;
+  padding:20px 22px;margin-top:8px;
+}
+.coach-box h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--orange-light);margin-bottom:12px;
+}
+.coach-box ul{list-style:none;}
+.coach-box li{
+  font-size:13px;color:rgba(255,255,255,.7);
+  padding:7px 0 7px 16px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  position:relative;line-height:1.5;
+}
+.coach-box li::before{content:'›';position:absolute;left:0;color:var(--orange-light);font-size:16px;top:5px;}
+.coach-box li:last-child{border-bottom:none;}
+
+/* ── COOLDOWN ── */
+.cooldown{
+  display:flex;align-items:center;gap:14px;
+  background:var(--purple-deep);color:var(--white);
+  border-radius:12px;padding:16px 20px;margin-top:22px;
+}
+.cooldown .ico{font-size:22px;}
+.cd-title{font-size:13px;font-weight:700;}
+.cd-sub{font-size:11px;opacity:.6;margin-top:2px;}
+
+/* ── FINISHER BADGE ── */
+.fin-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:#707070;background:#F0F0F0;
+  padding:5px 13px;border-radius:20px;
+  margin-bottom:10px;margin-top:22px;
+}
+
+/* ── PRO TIP ── */
+.pro-tip{
+  background:var(--purple-pale);border:1px solid rgba(75,31,130,.15);
+  border-radius:10px;padding:14px 16px;margin-top:14px;
+}
+.pro-tip-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--purple-mid);margin-bottom:8px;
+}
+.pro-tip ul{list-style:none;}
+.pro-tip li{font-size:12px;color:var(--purple-deep);padding:4px 0 4px 14px;position:relative;line-height:1.5;}
+.pro-tip li::before{content:'•';position:absolute;left:0;color:var(--orange);}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:22px 0;}
+
+/* ── CARDIO TOGGLE ── */
+.cardio-toggle{
+  display:flex;gap:8px;margin-bottom:20px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:10px;padding:4px;
+}
+.ctog-btn{
+  flex:1;padding:9px 12px;border:none;cursor:pointer;
+  border-radius:7px;font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+  background:none;color:var(--muted);transition:all .2s;
+}
+.ctog-btn.active{background:var(--purple);color:var(--white);}
+
+.cardio-section{display:none;}
+.cardio-section.active{display:block;}
+
+/* ── MOBILE FIRST IMPROVEMENTS ── */
+html{-webkit-text-size-adjust:100%;}
+body{font-size:15px;-webkit-tap-highlight-color:transparent;}
+
+/* Hero tighter on mobile */
+@media(max-width:600px){
+  .hero-inner{padding:28px 16px 0;}
+  .brand{gap:12px;margin-bottom:20px;}
+  .hero-stats{margin-top:16px;}
+  .h-stat{padding:12px 16px 12px 0;margin-right:14px;}
+  .h-val{font-size:20px;}
+  .h-label{font-size:9px;}
+}
+
+/* Nav scrollable, bigger tap targets on mobile */
+@media(max-width:600px){
+  .nav-btn{padding:16px 14px;font-size:10px;letter-spacing:1px;}
+}
+
+/* Panels full-width padding on mobile */
+@media(max-width:600px){
+  .panel{padding:20px 14px;}
+  .ptitle{font-size:24px;}
+}
+
+/* Week grid single column on small phones */
+@media(max-width:400px){
+  .week-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* Rules and philosophy stack on mobile */
+@media(max-width:500px){
+  .philosophy{grid-template-columns:1fr;}
+  .rules-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* Round cards — bigger tap targets */
+.rcard-head{min-height:60px;}
+@media(max-width:600px){
+  .rcard-head{padding:14px 12px;}
+  .rcard-body{padding:12px 12px;}
+  .rcard-num{font-size:22px;width:28px;}
+  .rcard-title{font-size:13px;}
+  .rcard-meta{font-size:10px;}
+}
+
+/* Exercise list tighter on mobile */
+@media(max-width:600px){
+  .exitem{gap:8px;padding:8px 0;}
+  .ex-name{font-size:13px;}
+  .ex-detail{font-size:11px;}
+  .exbadge{font-size:10px;padding:2px 7px;}
+  .exmarker{width:24px;height:24px;font-size:10px;}
+}
+
+/* Warmup block tighter */
+@media(max-width:600px){
+  .wu-header-title{font-size:12px;}
+  .wu-step{font-size:15px;width:36px;}
+  .wu-ex{font-size:13px;}
+  .wu-reps{font-size:13px;}
+}
+
+/* Sprint table scrollable on mobile */
+.sprint-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+/* Demo grid single column on mobile */
+@media(max-width:500px){
+  .demo-grid{grid-template-columns:1fr;}
+}
+
+/* Day cards font size */
+@media(max-width:400px){
+  .day-name{font-size:18px;}
+  .day-focus{font-size:12px;}
+  .day-detail{font-size:10px;}
+}
+
+/* Cooldown bar wraps on small screens */
+@media(max-width:400px){
+  .cooldown{flex-direction:column;gap:8px;}
+}
+
+/* Timer bar */
+@media(max-width:400px){
+  .timer-val{font-size:16px;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<header class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-logo">
+        <div style="font-family:'Montserrat',sans-serif;font-size:clamp(36px,10vw,64px);font-weight:900;color:#ffffff;letter-spacing:-1px;line-height:1;">DAM<br><span style="font-size:clamp(11px,3vw,16px);letter-spacing:5px;color:#8855cc;font-weight:700;">SPORT FITNESS</span></div>
+      </div>
+      <div class="brand-divider"></div>
+      <div class="brand-right">
+        <span class="phase-tag">Phase 3 · Lean &amp; Strong</span>
+        <div class="phase-headline">5-Day Training Plan</div>
+        <div class="phase-sub">Burn fat · Hold muscle · Train smart</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-val"><span>5</span></div><div class="h-label">Training Days</div></div>
+      <div class="h-stat"><div class="h-val"><span>60s</span></div><div class="h-label">Max Rest</div></div>
+      <div class="h-stat"><div class="h-val"><span>10m</span></div><div class="h-label">Cardio Finisher</div></div>
+      <div class="h-stat"><div class="h-val"><span>8–12</span></div><div class="h-label">Rep Range</div></div>
+    </div>
+  </div>
+  <div class="hero-bottom"></div>
+</header>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav class="nav">
+  <button class="nav-btn active" data-tab="overview" onclick="show('overview',this)">Overview</button>
+  <button class="nav-btn" data-tab="monday" onclick="show('monday',this)">Monday</button>
+  <button class="nav-btn" data-tab="tuesday" onclick="show('tuesday',this)">Tuesday</button>
+  <button class="nav-btn" data-tab="wednesday" onclick="show('wednesday',this)">Wednesday</button>
+  <button class="nav-btn" data-tab="thursday" onclick="show('thursday',this)">Thursday</button>
+  <button class="nav-btn" data-tab="saturday" onclick="show('saturday',this)">Saturday</button>
+</nav>
+
+<!-- ════════════════ OVERVIEW ════════════════ -->
+<div id="panel-overview" class="panel active">
+
+  <p class="ptitle">Phase 3 — Lean &amp; Strong</p>
+  <p class="psub">Tap any training day to jump straight into the workout</p>
+
+  <div class="week-grid">
+
+    <div class="day-card train" onclick="show('monday', document.querySelector('[data-tab=monday]'))">
+      <div class="day-name">Mon</div>
+      <div class="day-focus">Back + Biceps</div>
+      <div class="day-detail">8 rounds · lat pulldowns · rows · curl variations · core finisher</div>
+      <span class="day-pill pill-train">Training</span>
+      <div class="day-arrow">→</div>
+    </div>
+
+    <div class="day-card train" onclick="show('tuesday', document.querySelector('[data-tab=tuesday]'))">
+      <div class="day-name">Tue</div>
+      <div class="day-focus">Chest</div>
+      <div class="day-detail">Chest prep · 9 rounds · incline · decline · fly · pyramid finisher</div>
+      <span class="day-pill pill-train">Training</span>
+      <div class="day-arrow">→</div>
+    </div>
+
+    <div class="day-card train" onclick="show('wednesday', document.querySelector('[data-tab=wednesday]'))">
+      <div class="day-name">Wed</div>
+      <div class="day-focus">Legs</div>
+      <div class="day-detail">5 rounds · heavy compound legs · cardio party or ab circuit</div>
+      <span class="day-pill pill-train">Training</span>
+      <div class="day-arrow">→</div>
+    </div>
+
+    <div class="day-card train" onclick="show('thursday', document.querySelector('[data-tab=thursday]'))">
+      <div class="day-name">Thu</div>
+      <div class="day-focus">Shoulders + Triceps</div>
+      <div class="day-detail">7 rounds · shoulder compound · tri complex · burn finisher</div>
+      <span class="day-pill pill-train">Training</span>
+      <div class="day-arrow">→</div>
+    </div>
+
+    <div class="day-card rest-card">
+      <div class="day-name">Fri</div>
+      <div class="day-focus">Rest</div>
+      <div class="day-detail">Full rest · eat well · sleep · recover</div>
+      <span class="day-pill pill-rest">Rest</span>
+    </div>
+
+    <div class="day-card group" onclick="show('saturday', document.querySelector('[data-tab=saturday]'))">
+      <div class="day-name">Sat</div>
+      <div class="day-focus">Group Session</div>
+      <div class="day-detail">Full-body circuit · log on live or catch the recording</div>
+      <span class="day-pill pill-group">Group</span>
+      <div class="day-arrow">→</div>
+    </div>
+
+    <div class="day-card rest-card">
+      <div class="day-name">Sun</div>
+      <div class="day-focus">Rest</div>
+      <div class="day-detail">Full rest · walk · recover · get ready for the week</div>
+      <span class="day-pill pill-rest">Rest</span>
+    </div>
+
+  </div>
+
+  <!-- PHASE GOAL BANNER -->
+  <div class="philosophy" style="margin-bottom:20px">
+    <div>
+      <div class="phil-label">Goal This Phase</div>
+      <div class="phil-val">Burn fat, preserve hard-earned muscle. Lower body fat without sacrificing strength or size.</div>
+    </div>
+    <div>
+      <div class="phil-label">Training Method</div>
+      <div class="phil-val">Heavy compound lifts stay in. Circuits keep the heart rate elevated. Cardio finishers close every session.</div>
+    </div>
+    <div>
+      <div class="phil-label">How to Train</div>
+      <div class="phil-val">Quality over quantity. Controlled reps, full range of motion, short rest periods. Every rep counts.</div>
+    </div>
+    <div>
+      <div class="phil-label">Progression</div>
+      <div class="phil-val">Progress by tightening rest periods and increasing work density — not just adding weight.</div>
+    </div>
+  </div>
+
+  <!-- PHASE RULES — 4 CARDS -->
+  <div class="rules-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+    <div class="rule-card">
+      <div class="rule-icon">🏋️</div>
+      <div class="rule-title">Heavy Lifts</div>
+      <div class="rule-body">Keep Phase 2 weight. <b>8–12 reps</b> on compounds. No grinding. Quality over quantity.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🔁</div>
+      <div class="rule-title">Supersets</div>
+      <div class="rule-body">Every round pairs 2 exercises back to back. <b>60 sec max rest</b> between supersets.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🔥</div>
+      <div class="rule-title">Cardio Finisher</div>
+      <div class="rule-body">Every session ends with <b>10 min of cardio</b> — bike, row, or incline walk. Non-negotiable.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🦴</div>
+      <div class="rule-title">Joint Health</div>
+      <div class="rule-body">Control every rep. <b>No momentum.</b> If it hurts (not burns) — modify it. Longevity first.</div>
+    </div>
+  </div>
+
+  <!-- COOL DOWN REMINDER -->
+  <div class="cooldown" style="margin-top:8px">
+    <span class="ico">🚶</span>
+    <div>
+      <div class="cd-title">Every Session Ends With a 10-Min Walk + Stretch</div>
+      <div class="cd-sub">Non-negotiable. Walk it out, bring the heart rate down, and stretch the muscles you just worked.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ════════════════ MONDAY ════════════════ -->
+<div id="panel-monday" class="panel">
+  <p class="ptitle">Monday</p>
+  <p class="psub">Back + Biceps · 8 Rounds + Core of Steel Finisher</p>
+
+  <div class="alert alert-p">
+    <div class="alert-title">Format</div>
+    4 min hard stop per round · 3 sets per round · machine first, bands if no machine · minimal rest — strength endurance style
+  </div>
+
+  <div class="rules-grid" style="margin-bottom:18px">
+    <div class="rule-card"><div class="rule-icon">💪</div><div class="rule-title">Curls — Beginner</div><div class="rule-body"><b>15–20 lbs</b></div></div>
+    <div class="rule-card"><div class="rule-icon">💪</div><div class="rule-title">Curls — Advanced</div><div class="rule-body"><b>25–40 lbs</b></div></div>
+    <div class="rule-card"><div class="rule-icon">🏋️</div><div class="rule-title">Rows — Beginner</div><div class="rule-body"><b>20–30 lbs</b></div></div>
+    <div class="rule-card"><div class="rule-icon">🏋️</div><div class="rule-title">Rows — Advanced</div><div class="rule-body"><b>35–45 lbs</b></div></div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">🔥 Dynamic Warm-Up</div><div class="slabel-line"></div></div>
+  <div class="wu-block">
+    <div class="wu-header"><div><div class="wu-header-title">Dynamic Warm-Up</div><div class="wu-header-sub">Get loose, mobile, and primed for heavy lifts</div></div><span class="wu-rounds-badge">3 Rounds</span></div>
+    <div class="wu-cue">💬 Toes up · core tight · drive knees high</div>
+    <ul class="wu-list">
+      <li class="wu-row"><div class="wu-step">1</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knee Skips</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">2</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Jumping Jacks</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">3</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Forward Leg Swings</div><div class="wu-note">"Rockets"</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">4</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Shoulder Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">5</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Chest Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">6</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Cross-Body Arm Swings</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">7</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Stretch</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">8</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Cross</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">9</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Wide Stretch</div><div class="wu-note">L / R / Middle — 5 bounces each</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">10</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knees</div><div class="wu-note">Toes up · core tight · knees high</div></div><div class="wu-reps">×40</div></li>
+    </ul>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">💪 Main Block — 8 Rounds</div><div class="slabel-line"></div></div>
+  <div class="rounds">
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">1</div>
+        <div class="rcard-info"><div class="rcard-title">Wide Lat Pulldown + Alternating Curls</div><div class="rcard-meta">3 sets · 4 min hard stop · 20 reps lat / 12 each curl</div></div>
+        <span class="rtag rtag-ss">Round 1</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Wide Lat Pulldown</div><div class="ex-detail">20 reps · Machine: wide grip, pull to upper chest, squeeze lats · No machine: band wide lat pulldown, anchor overhead</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Alternating Arm Curl</div><div class="ex-detail">12 reps each arm · full squeeze at top · full stretch at bottom</div></div><span class="exbadge">3 × 12</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">2</div>
+        <div class="rcard-info"><div class="rcard-title">Hammer Lat Pulldown + Hammer Curls</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 2</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Hammer Lat Pulldown</div><div class="ex-detail">20 reps · Machine: neutral/V-bar grip, elbows track straight down · No machine: band hammer pulldown</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Alternating Hammer Curls</div><div class="ex-detail">12 reps each arm · palms face each other — don't rotate</div></div><span class="exbadge">3 × 12</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">3</div>
+        <div class="rcard-info"><div class="rcard-title">Underhand Pulldown + Concentration Out Curls</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 3</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Underhand Lat Pulldown</div><div class="ex-detail">20 reps · Palms face you · pull elbows tight to sides at contraction · No machine: band underhand pulldown</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Concentration Out Curls</div><div class="ex-detail">12 reps each arm · arms angled outward — maximizes bicep peak</div></div><span class="exbadge">3 × 12</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">4</div>
+        <div class="rcard-info"><div class="rcard-title">Shoulder Press + Short Curls (Half Range)</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 4</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Shoulder Press</div><div class="ex-detail">20 reps · full range · control the descent</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Double Arm Short Curls — Half Range</div><div class="ex-detail">20 reps · bottom half of curl only · constant tension</div></div><span class="exbadge">3 × 20</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">5</div>
+        <div class="rcard-info"><div class="rcard-title">Underhand Pull-Ins + Full Curls</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 5</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Underhand Pull-Ins</div><div class="ex-detail">20 reps · Machine: seated cable row underhand, pull elbows back tight · No machine: DB underhand pull-ins, hinge forward</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Double Arm Full Curls</div><div class="ex-detail">12 reps · both arms together · full range of motion</div></div><span class="exbadge">3 × 12</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">6</div>
+        <div class="rcard-info"><div class="rcard-title">Bent-Over DB Fly + Heisman Curls</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 6</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Bent-Over Dumbbell Fly</div><div class="ex-detail">20 reps · chest parallel to floor · squeeze rear delts at top</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Heisman Curls</div><div class="ex-detail">12 reps · curl with a side step or knee drive each rep</div></div><span class="exbadge">3 × 12</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">7</div>
+        <div class="rcard-info"><div class="rcard-title">Seated Wide Rows + Shoulder Press</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 7</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Seated Rows — Wide Grip</div><div class="ex-detail">15 reps · Machine: pull to chest, squeeze shoulder blades, slow return · No machine: band seated row wide grip</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Shoulder Press</div><div class="ex-detail">15 reps · full press · don't lock elbows</div></div><span class="exbadge">3 × 15</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">8</div>
+        <div class="rcard-info"><div class="rcard-title">Swimmers Press + Cable Curls</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 8</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">A</div><div class="ex-body"><div class="ex-name">Swimmers Press</div><div class="ex-detail">15 reps · smooth arc press — full range</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">B</div><div class="ex-body"><div class="ex-name">Cable Curls or Band Curls</div><div class="ex-detail">15 reps · Machine: low pulley straight or EZ bar, full stretch at bottom, hard squeeze at top · No machine: stand on band, same range</div></div><span class="exbadge">3 × 15</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fin-badge">🔥 Core of Steel Finisher</div>
+  <div class="alert alert-p" style="margin-top:8px">
+    <div class="alert-title">Format</div>
+    Pick 3 moves · 30 sec each · 2–3 rounds · minimal rest between moves
+  </div>
+  <div class="warmup-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:20px;">
+    <div class="wu" style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 14px;"><div class="wu-name" style="font-size:13px;font-weight:700;color:var(--black);">Plank March</div></div>
+    <div class="wu" style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 14px;"><div class="wu-name" style="font-size:13px;font-weight:700;color:var(--black);">Ancestor Twists</div></div>
+    <div class="wu" style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 14px;"><div class="wu-name" style="font-size:13px;font-weight:700;color:var(--black);">Bicycle Crunches</div></div>
+    <div class="wu" style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 14px;"><div class="wu-name" style="font-size:13px;font-weight:700;color:var(--black);">V-Ups</div></div>
+    <div class="wu" style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 14px;"><div class="wu-name" style="font-size:13px;font-weight:700;color:var(--black);">Band Pull-Apart Crunch</div></div>
+    <div class="wu" style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:11px 14px;"><div class="wu-name" style="font-size:13px;font-weight:700;color:var(--black);">Side Plank Reach-Throughs</div></div>
+  </div>
+
+  <div class="coach-box">
+    <h3>🧠 DAM Coach Notes — Monday</h3>
+    <ul>
+      <li>Slow reps = strong reps — control the tempo on every single set</li>
+      <li>Biceps: full squeeze at top, full stretch at bottom — don't cheat the range</li>
+      <li>Bands: adjust for challenge, not ease — if it's comfortable, it's too light</li>
+      <li>Weekly goal: increase either weight OR reps — not both at once</li>
+    </ul>
+  </div>
+  <div class="cooldown"><span class="ico">🚶</span><div><div class="cd-title">Cool Down — 10 Min Walk + Back / Bicep Stretch</div><div class="cd-sub">Lat hang · cross-body bicep stretch · child's pose. Take your time.</div></div></div>
+</div>
+
+<!-- ════════════════ TUESDAY — CHEST ════════════════ -->
+<div id="panel-tuesday" class="panel">
+  <p class="ptitle">Tuesday</p>
+  <p class="psub">Chest · Chest Prep + 9 Rounds + Cardio Party Finisher</p>
+
+  <div class="alert alert-p">
+    <div class="alert-title">Weights</div>
+    Press heavy: 45–60 lbs · Fly light: 15–25 lbs · 3 sets per round · Squeeze hard at the top of every fly
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">🔥 Dynamic Warm-Up</div><div class="slabel-line"></div></div>
+  <div class="wu-block">
+    <div class="wu-header"><div><div class="wu-header-title">Dynamic Warm-Up</div><div class="wu-header-sub">Get loose, mobile, and primed for heavy lifts</div></div><span class="wu-rounds-badge">3 Rounds</span></div>
+    <div class="wu-cue">💬 Toes up · core tight · drive knees high</div>
+    <ul class="wu-list">
+      <li class="wu-row"><div class="wu-step">1</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knee Skips</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">2</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Jumping Jacks</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">3</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Forward Leg Swings</div><div class="wu-note">"Rockets"</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">4</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Shoulder Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">5</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Chest Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">6</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Cross-Body Arm Swings</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">7</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Stretch</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">8</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Cross</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">9</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Wide Stretch</div><div class="wu-note">L / R / Middle — 5 bounces each</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">10</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knees</div><div class="wu-note">Toes up · core tight · knees high</div></div><div class="wu-reps">×40</div></li>
+    </ul>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">💪 Chest Prep</div><div class="slabel-line"></div></div>
+  <div class="rounds">
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">P</div>
+        <div class="rcard-info"><div class="rcard-title">Bench Press Warm-Up + In and Outs</div><div class="rcard-meta">3 sets · light to moderate — prime the chest before going heavy</div></div>
+        <span class="rtag rtag-cx">Prep</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Bench Press — Bar or DB</div><div class="ex-detail">20 reps · light to moderate · full range, controlled tempo — activation not effort</div></div><span class="exbadge">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">In and Outs</div><div class="ex-detail">50 reps · core activation — feet off floor throughout</div></div><span class="exbadge">50 reps</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">💪 Main Block — 6 Rounds</div><div class="slabel-line"></div></div>
+  <div class="alert alert-p" style="margin-top:0;margin-bottom:14px">
+    <div class="alert-title">Stack Logic</div>
+    Flat heavy first while fresh → Upper chest incline → Lower chest decline → Fly isolation → Push-up burnout → Heavy pyramid finisher. Full chest hit, every angle.
+  </div>
+  <div class="rounds">
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">1</div>
+        <div class="rcard-info"><div class="rcard-title">Flat DB Press + Wide Push-Ups</div><div class="rcard-meta">3 sets · heavy · full chest activation while fresh</div></div>
+        <span class="rtag rtag-hv">Flat — Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Flat DB Press</div><div class="ex-detail">12–15 reps · heavy 45–60 lbs · 3-sec lowering · press up and slightly together · shoulder blades retracted throughout</div></div><span class="exbadge hot">3 × 12–15</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Wide Push-Ups</div><div class="ex-detail">20 reps · straight into push-ups after pressing · chest to floor · elbows flare wide</div></div><span class="exbadge">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mg">3</div><div class="ex-body"><div class="ex-name">High Knees</div><div class="ex-detail">Cardio flush between sets</div></div><div class="wu-reps" style="font-size:12px;color:var(--orange);font-weight:700;padding:12px 8px;white-space:nowrap;">×20</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">2</div>
+        <div class="rcard-info"><div class="rcard-title">Incline DB Press + Incline Fly</div><div class="rcard-meta">3 sets · upper chest focus · press heavy, fly light</div></div>
+        <span class="rtag rtag-hv">Incline — Upper</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Incline DB Press</div><div class="ex-detail">15 reps · 30–45° incline · drive DBs up and slightly inward · slow 3-count descent</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Incline DB Fly or Cable Fly from Bottom</div><div class="ex-detail">15 reps · light · arc inward, hard squeeze at top · slight bend in elbows throughout</div></div><span class="exbadge">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mg">3</div><div class="ex-body"><div class="ex-name">High Knees</div></div><div class="wu-reps" style="font-size:12px;color:var(--orange);font-weight:700;padding:12px 8px;white-space:nowrap;">×20</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">3</div>
+        <div class="rcard-info"><div class="rcard-title">Champagne Incline Press + Close Push-Ups</div><div class="rcard-meta">3 sets · inner upper chest squeeze</div></div>
+        <span class="rtag rtag-hv">Incline — Inner</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Champagne Incline DB Press</div><div class="ex-detail">15 reps · DBs tap together at the top — squeeze the inner chest hard · lower with control, elbows ~45°</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Close Push-Ups</div><div class="ex-detail">20 reps · hands closer than shoulder-width · inner chest and triceps · chest to floor every rep</div></div><span class="exbadge">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mg">3</div><div class="ex-body"><div class="ex-name">High Knees</div></div><div class="wu-reps" style="font-size:12px;color:var(--orange);font-weight:700;padding:12px 8px;white-space:nowrap;">×20</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">4</div>
+        <div class="rcard-info"><div class="rcard-title">Decline DB Press + Decline Fly</div><div class="rcard-meta">3 sets · lower chest focus</div></div>
+        <span class="rtag rtag-cx">Decline — Lower</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Decline DB Press</div><div class="ex-detail">15 reps · heavy · decline bench or bridge hips up on flat bench · squeeze lower pec hard at top</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Decline Fly or Cable Fly from Top</div><div class="ex-detail">15 reps · light · open wide, arc to bottom · cable from top: high pulley, pull down and together at hip level</div></div><span class="exbadge">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mg">3</div><div class="ex-body"><div class="ex-name">High Knees</div></div><div class="wu-reps" style="font-size:12px;color:var(--orange);font-weight:700;padding:12px 8px;white-space:nowrap;">×20</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">5</div>
+        <div class="rcard-info"><div class="rcard-title">Mid Cable / DB Fly + Underhand Bench Press</div><div class="rcard-meta">3 sets · mid chest + inner pec isolation</div></div>
+        <span class="rtag rtag-ss">Mid — Isolation</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Mid Cable Fly or Standing DB Chest Fly</div><div class="ex-detail">15 reps · cables at chest height, arc inward — 2-sec squeeze at center · slow and controlled, no momentum</div></div><span class="exbadge">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Underhand DB Bench Press</div><div class="ex-detail">15 reps · flat bench, palms supinated (facing you) · hits lower chest and inner pec at a new angle · squeeze at top</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mg">3</div><div class="ex-body"><div class="ex-name">High Knees</div></div><div class="wu-reps" style="font-size:12px;color:var(--orange);font-weight:700;padding:12px 8px;white-space:nowrap;">×20</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">6</div>
+        <div class="rcard-info"><div class="rcard-title">Push-Up Burnout Circuit</div><div class="rcard-meta">3 sets · bodyweight burnout · squeeze every rep</div></div>
+        <span class="rtag rtag-cx">Burnout</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Wide Push-Ups</div><div class="ex-detail">15 reps · hands wide, elbows flare — outer chest</div></div><span class="exbadge">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">Close-Grip Push-Ups</div><div class="ex-detail">15 reps · hands narrow — inner chest and triceps</div></div><span class="exbadge">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">3</div><div class="ex-body"><div class="ex-name">Standard Push-Ups to Failure</div><div class="ex-detail">Max reps · full range · no half reps — chest fully loaded going into the pyramid</div></div><span class="exbadge">3 × max</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Rest Between Sets</div><div class="timer-val">60 sec · then straight to pyramid</div></div></div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="fin-badge">🏋️ Heavy Flat Bench Pyramid — Rounds 7–9</div>
+  <div class="alert alert-o" style="margin-top:8px">
+    <div class="alert-title">Format</div>
+    Go as heavy as possible · 3 sets each round · rest shrinks each round — stay mentally locked in
+  </div>
+  <div class="rounds">
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">7</div>
+        <div class="rcard-info"><div class="rcard-title">Heavy Flat Bench Press</div><div class="rcard-meta">3 sets · 30 sec rest between sets · 12 reps</div></div>
+        <span class="rtag rtag-hv">Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">R7</div><div class="ex-body"><div class="ex-name">Heavy Flat Bench Press — 12 reps</div><div class="ex-detail">As heavy as possible · 30 sec rest between sets</div></div><span class="exbadge hot">3 × 12</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">8</div>
+        <div class="rcard-info"><div class="rcard-title">Heavy Flat Bench Press</div><div class="rcard-meta">3 sets · 20 sec rest between sets · 10 reps</div></div>
+        <span class="rtag rtag-hv">Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">R8</div><div class="ex-body"><div class="ex-name">Heavy Flat Bench Press — 10 reps</div><div class="ex-detail">Heavier than R7 if possible · rest drops to 20 sec</div></div><span class="exbadge hot">3 × 10</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">9</div>
+        <div class="rcard-info"><div class="rcard-title">Heavy Flat Bench Press</div><div class="rcard-meta">3 sets · 10 sec rest · 8 reps · max effort</div></div>
+        <span class="rtag rtag-hv">Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">R9</div><div class="ex-body"><div class="ex-name">Heavy Flat Bench Press — 8 reps</div><div class="ex-detail">Max effort · only 10 sec rest between sets — leave everything on the bar</div></div><span class="exbadge hot">3 × 8</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="fin-badge">⚡ Cardio Party Finisher — Treadmill Sprints</div>
+  <div class="rounds">
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">F</div>
+        <div class="rcard-info"><div class="rcard-title">Treadmill Sprint Intervals</div><div class="rcard-meta">Progressive incline + speed · push hard, recover fully</div></div>
+        <span class="rtag rtag-fn">Finisher</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mg">W</div><div class="ex-body"><div class="ex-name">Treadmill Warm-Up</div><div class="ex-detail">Walk 2 min @ 3.5–4.0 · 1% incline · then light jog 1 min @ 5.5</div></div></li>
+        </ul>
+        <div class="sprint-table-wrap"><table class="sprint-table" style="margin-top:10px;">
+          <thead><tr><th>Incline</th><th>Speed</th><th>Sprint</th><th>Rest</th><th>Rounds</th></tr></thead>
+          <tbody>
+            <tr><td class="inc">7%</td><td class="spd">8.0</td><td>30 sec</td><td>30 sec</td><td>×2</td></tr>
+            <tr><td class="inc">8%</td><td class="spd">8.0</td><td>30 sec</td><td>30 sec</td><td>×2</td></tr>
+            <tr><td class="inc">8%</td><td class="spd">9.0</td><td>25 sec</td><td>30 sec</td><td>×2</td></tr>
+            <tr><td class="inc">9%</td><td class="spd">9.0</td><td>25 sec</td><td>30 sec</td><td>×2</td></tr>
+            <tr><td class="inc">9%</td><td class="spd">10.0</td><td>25 sec</td><td>30 sec</td><td>×2</td></tr>
+          </tbody>
+        </table></div>
+        <div class="pro-tip" style="margin-top:12px">
+          <div class="pro-tip-title">💡 Pro Tips</div>
+          <ul>
+            <li>Sprint with intention — tall posture, tight core, powerful stride</li>
+            <li>Effort: 8–9 out of 10 on every sprint set</li>
+            <li>Recover fully before the next round — rest is part of the program</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="coach-box">
+    <h3>🧠 DAM Coach Notes — Tuesday</h3>
+    <ul>
+      <li>Upper → lower → mid chest — every angle hit across 6 rounds before the pyramid</li>
+      <li>Champagne press: DBs touch at the top — that inner squeeze is the whole point</li>
+      <li>Pyramid rounds 7–9: go heavy, rest drops — intensity rises each round</li>
+      <li>Log your flat bench weight — you should be going heavier every week</li>
+    </ul>
+  </div>
+  <div class="cooldown"><span class="ico">🚶</span><div><div class="cd-title">Cool Down — 10 Min Walk + Chest Stretch</div><div class="cd-sub">Door frame chest stretch · cross-body shoulder · triceps overhead. Take your time.</div></div></div>
+</div>
+
+<!-- ════════════════ WEDNESDAY — LEGS ════════════════ -->
+<div id="panel-wednesday" class="panel">
+  <p class="ptitle">Wednesday</p>
+  <p class="psub">Leg Day · 5 Rounds + Cardio Party or Ab Circuit</p>
+
+  <div class="alert alert-p">
+    <div class="alert-title">Format</div>
+    4 min hard stop per round · 3 sets per round · heavy on rounds 1, 3, 4 and 5 · DBs + machine
+  </div>
+
+  <div class="rules-grid" style="margin-bottom:18px">
+    <div class="rule-card"><div class="rule-icon">🏋️</div><div class="rule-title">Squats</div><div class="rule-body"><b>As heavy as possible</b></div></div>
+    <div class="rule-card"><div class="rule-icon">🦵</div><div class="rule-title">Lunges</div><div class="rule-body"><b>15 lbs</b></div></div>
+    <div class="rule-card"><div class="rule-icon">👟</div><div class="rule-title">Step-Ups</div><div class="rule-body"><b>Bodyweight</b></div></div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">🔥 Dynamic Warm-Up</div><div class="slabel-line"></div></div>
+  <div class="wu-block">
+    <div class="wu-header"><div><div class="wu-header-title">Dynamic Warm-Up</div><div class="wu-header-sub">Get loose, mobile, and primed for heavy lifts</div></div><span class="wu-rounds-badge">3 Rounds</span></div>
+    <div class="wu-cue">💬 Toes up · core tight · drive knees high</div>
+    <ul class="wu-list">
+      <li class="wu-row"><div class="wu-step">1</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knee Skips</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">2</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Jumping Jacks</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">3</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Forward Leg Swings</div><div class="wu-note">"Rockets"</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">4</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Shoulder Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">5</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Chest Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">6</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Cross-Body Arm Swings</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">7</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Stretch</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">8</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Cross</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">9</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Wide Stretch</div><div class="wu-note">L / R / Middle — 5 bounces each</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">10</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knees</div><div class="wu-note">Toes up · core tight · knees high</div></div><div class="wu-reps">×40</div></li>
+    </ul>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">💪 Main Block — 5 Rounds</div><div class="slabel-line"></div></div>
+  <div class="rounds">
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">1</div>
+        <div class="rcard-info"><div class="rcard-title">Heavy DB Squats + Step-Ups</div><div class="rcard-meta">3 sets · 4 min hard stop · as heavy as possible</div></div>
+        <span class="rtag rtag-hv">Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">A</div><div class="ex-body"><div class="ex-name">Heavy Dumbbell Squats</div><div class="ex-detail">15 reps · DBs at sides or goblet · heels grounded · drive through heels · go as heavy as possible</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">B</div><div class="ex-body"><div class="ex-name">Step-Ups</div><div class="ex-detail">10 reps each leg · bodyweight · drive through heel, squeeze glute at top</div></div><span class="exbadge">3 × 10/leg</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Hard Stop</div><div class="timer-val">4 min</div></div></div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">2</div>
+        <div class="rcard-info"><div class="rcard-title">Elevated Split Squats + Wide Squats</div><div class="rcard-meta">3 sets · 4 min hard stop</div></div>
+        <span class="rtag rtag-ss">Round 2</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">A</div><div class="ex-body"><div class="ex-name">Elevated Split Squat</div><div class="ex-detail">10 reps each leg · heavy DBs · rear foot elevated · load the front leg</div></div><span class="exbadge hot">3 × 10/leg</span></li>
+          <li class="exitem"><div class="exmarker mp">B</div><div class="ex-body"><div class="ex-name">Wide Squat — Goblet or DB Front</div><div class="ex-detail">15 reps · feet wide, toes out — targets inner thighs and glutes</div></div><span class="exbadge">3 × 15</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Hard Stop</div><div class="timer-val">4 min</div></div></div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">3</div>
+        <div class="rcard-info"><div class="rcard-title">Deadlifts + Jump Squats</div><div class="rcard-meta">3 sets · 4 min hard stop · heavy</div></div>
+        <span class="rtag rtag-hv">Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">A</div><div class="ex-body"><div class="ex-name">Deadlifts</div><div class="ex-detail">10 reps · heavy DBs or barbell · hinge at hips, back flat · drive hips forward to stand</div></div><span class="exbadge hot">3 × 10</span></li>
+          <li class="exitem"><div class="exmarker mp">B</div><div class="ex-body"><div class="ex-name">Jump Squats</div><div class="ex-detail">15 reps · bodyweight or light — explode through both feet, land softly</div></div><span class="exbadge">3 × 15</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Hard Stop</div><div class="timer-val">4 min</div></div></div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">4</div>
+        <div class="rcard-info"><div class="rcard-title">Leg Extension + High Knees</div><div class="rcard-meta">3 sets · 4 min hard stop · isolation + cardio burst</div></div>
+        <span class="rtag rtag-hv">Isolation</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">A</div><div class="ex-body"><div class="ex-name">Leg Extension</div><div class="ex-detail">20 reps · machine · squeeze hard at top · slow 3-count descent</div></div><span class="exbadge hot">3 × 20</span></li>
+          <li class="exitem"><div class="exmarker mp">B</div><div class="ex-body"><div class="ex-name">High Knees</div><div class="ex-detail">60 reps · toes up, core tight, drive knees high</div></div><span class="exbadge">3 × 60</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Hard Stop</div><div class="timer-val">4 min</div></div></div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">5</div>
+        <div class="rcard-info"><div class="rcard-title">Leg Press + Forward Walking Lunges</div><div class="rcard-meta">3 sets · 4 min hard stop · heavy</div></div>
+        <span class="rtag rtag-hv">Heavy</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">A</div><div class="ex-body"><div class="ex-name">Leg Press</div><div class="ex-detail">15 reps · Machine: feet shoulder-width, lower to 90°, drive through heels · No machine: heavy goblet squat</div></div><span class="exbadge hot">3 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">B</div><div class="ex-body"><div class="ex-name">Forward Walking Lunges</div><div class="ex-detail">10 reps each leg · 15 lbs · drive through front heel · torso upright</div></div><span class="exbadge">3 × 10/leg</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Hard Stop</div><div class="timer-val">4 min</div></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fin-badge">⚡ Finisher — Pick Your Level</div>
+  <div class="cardio-toggle">
+    <button class="ctog-btn active" onclick="switchCardio('leg-standard',this)">Ab Circuit</button>
+    <button class="ctog-btn" onclick="switchCardio('leg-sprint',this)">🎉 Cardio Party</button>
+  </div>
+  <div id="cardio-leg-standard" class="cardio-section active">
+    <div class="rounds">
+      <div class="rcard">
+        <div class="rcard-head" onclick="tog(this)">
+          <div class="rcard-num">F</div>
+          <div class="rcard-info"><div class="rcard-title">Ab Circuit</div><div class="rcard-meta">3 moves · max effort</div></div>
+          <span class="rtag rtag-cx">Core</span><span class="chev">▼</span>
+        </div>
+        <div class="rcard-body">
+          <ul class="exlist">
+            <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Crunches</div></div><span class="exbadge">50 reps</span></li>
+            <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">In and Outs</div><div class="ex-detail">Feet off floor throughout</div></div><span class="exbadge">50 reps</span></li>
+            <li class="exitem"><div class="exmarker mp">3</div><div class="ex-body"><div class="ex-name">Max Effort Plank or Hollow Body</div><div class="ex-detail">Stop when form breaks</div></div><span class="exbadge">90 sec max</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="cardio-leg-sprint" class="cardio-section">
+    <div class="alert alert-o" style="margin-top:0">
+      <div class="alert-title">🎉 Cardio Party — Treadmill Sprints</div>
+      Progressive incline and speed — push hard, recover fully between rounds
+    </div>
+    <div class="rounds">
+      <div class="rcard">
+        <div class="rcard-head" onclick="tog(this)">
+          <div class="rcard-num">S</div>
+          <div class="rcard-info"><div class="rcard-title">Sprint Intervals</div><div class="rcard-meta">Warm-up then sprint blocks</div></div>
+          <span class="rtag rtag-fn">Sprints</span><span class="chev">▼</span>
+        </div>
+        <div class="rcard-body">
+          <ul class="exlist">
+            <li class="exitem"><div class="exmarker mg">W</div><div class="ex-body"><div class="ex-name">Warm-Up</div><div class="ex-detail">Walk 2 min @ 3.5–4.0 · 1% incline · light jog 1 min @ 5.5</div></div></li>
+          </ul>
+          <div class="sprint-table-wrap"><table class="sprint-table" style="margin-top:10px;">
+            <thead><tr><th>Incline</th><th>Speed</th><th>Sprint</th><th>Rest</th><th>Rounds</th></tr></thead>
+            <tbody>
+              <tr><td class="inc">7%</td><td class="spd">8.0</td><td>30 sec</td><td>30 sec</td><td>×2</td></tr>
+              <tr><td class="inc">8%</td><td class="spd">8.0</td><td>30 sec</td><td>30 sec</td><td>×2</td></tr>
+              <tr><td class="inc">8%</td><td class="spd">9.0</td><td>25 sec</td><td>30 sec</td><td>×2</td></tr>
+              <tr><td class="inc">9%</td><td class="spd">9.0</td><td>25 sec</td><td>30 sec</td><td>×2</td></tr>
+              <tr><td class="inc">9%</td><td class="spd">10.0</td><td>25 sec</td><td>30 sec</td><td>×2</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="coach-box">
+    <h3>🧠 DAM Coach Notes — Wednesday</h3>
+    <ul>
+      <li>Squat as heavy as you can — this is the session that holds the muscle</li>
+      <li>4 min hard stop keeps every round honest — don't let it drag</li>
+      <li>Jump squats are power not load — bodyweight or very light</li>
+      <li>Leg extension: squeeze hard at top, 3-count slow descent every single rep</li>
+    </ul>
+  </div>
+  <div class="cooldown"><span class="ico">🚶</span><div><div class="cd-title">Cool Down — 10 Min Walk + Leg Stretch</div><div class="cd-sub">Hip flexor · quad · hamstring · calf. Foam roll if available.</div></div></div>
+</div>
+
+<!-- ════════════════ THURSDAY — SHOULDERS + TRICEPS ════════════════ -->
+<div id="panel-thursday" class="panel">
+  <p class="ptitle">Thursday</p>
+  <p class="psub">Shoulders + Triceps · 7 Rounds + Burn Finisher</p>
+
+  <div class="alert alert-p">
+    <div class="alert-title">Weights</div>
+    Shoulders + triceps: 15–25 lbs · Rounds 5–6 go down in weight: 8–15 lbs
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">🔥 Dynamic Warm-Up</div><div class="slabel-line"></div></div>
+  <div class="wu-block">
+    <div class="wu-header"><div><div class="wu-header-title">Dynamic Warm-Up</div><div class="wu-header-sub">Get loose, mobile, and primed for heavy lifts</div></div><span class="wu-rounds-badge">3 Rounds</span></div>
+    <div class="wu-cue">💬 Toes up · core tight · drive knees high</div>
+    <ul class="wu-list">
+      <li class="wu-row"><div class="wu-step">1</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knee Skips</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">2</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Jumping Jacks</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">3</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Forward Leg Swings</div><div class="wu-note">"Rockets"</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">4</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Shoulder Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">5</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Chest Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">6</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Cross-Body Arm Swings</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">7</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Stretch</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">8</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Cross</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">9</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Wide Stretch</div><div class="wu-note">L / R / Middle — 5 bounces each</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">10</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knees</div><div class="wu-note">Toes up · core tight · knees high</div></div><div class="wu-reps">×40</div></li>
+    </ul>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">💪 Main Block — 7 Rounds</div><div class="slabel-line"></div></div>
+  <div class="rounds">
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">1</div>
+        <div class="rcard-info"><div class="rcard-title">Shoulder Compound + Core</div><div class="rcard-meta">4 sets · 15–25 lbs</div></div>
+        <span class="rtag rtag-ss">Round 1</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Upright Row</div><div class="ex-detail">15 reps · elbows lead up · stop at shoulder height</div></div><span class="exbadge hot">4 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">Side Lateral Raise</div><div class="ex-detail">15 reps · lead with elbows · control the lowering</div></div><span class="exbadge hot">4 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">3</div><div class="ex-body"><div class="ex-name">Front Raise</div><div class="ex-detail">15 reps · no swinging · full extension at the top</div></div><span class="exbadge hot">4 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">4</div><div class="ex-body"><div class="ex-name">Seated V-Ups</div><div class="ex-detail">25 reps · core activation</div></div><span class="exbadge">4 × 25</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">2</div>
+        <div class="rcard-info"><div class="rcard-title">Tricep Kickbacks + High Knees</div><div class="rcard-meta">4 sets · cardio burst</div></div>
+        <span class="rtag rtag-cx">Round 2</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Tricep Kickbacks</div><div class="ex-detail">20 reps · elbow stays high · full extension at the back · clean form</div></div><span class="exbadge hot">4 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">High Knees</div><div class="ex-detail">60 reps · cardio burst</div></div><span class="exbadge">4 × 60</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">3</div>
+        <div class="rcard-info"><div class="rcard-title">Overhead Tri Press + Face Pulls + Core</div><div class="rcard-meta">4 sets · press complex</div></div>
+        <span class="rtag rtag-ss">Round 3</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Standing Overhead DB Tricep Press</div><div class="ex-detail">15–20 reps · cup top plate, lower behind head, press to lockout · DB or cable</div></div><span class="exbadge hot">4 × 15–20</span></li>
+          <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">Face Pulls</div><div class="ex-detail">20 reps · cable rope at face height · pull to ears, external rotation at end</div></div><span class="exbadge hot">4 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">3</div><div class="ex-body"><div class="ex-name">Seated V-Ups</div><div class="ex-detail">25 reps</div></div><span class="exbadge">4 × 25</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">4</div>
+        <div class="rcard-info"><div class="rcard-title">Reverse Kickbacks + High Knees</div><div class="rcard-meta">4 sets · cardio burst</div></div>
+        <span class="rtag rtag-cx">Round 4</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Reverse Tricep Kickbacks</div><div class="ex-detail">20 reps · palms face up — hits lateral head harder</div></div><span class="exbadge hot">4 × 20</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">High Knees</div><div class="ex-detail">60 reps</div></div><span class="exbadge">4 × 60</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">5</div>
+        <div class="rcard-info"><div class="rcard-title">Shoulder Shape + Crossovers</div><div class="rcard-meta">4 sets · go down in weight: 8–15 lbs</div></div>
+        <span class="rtag rtag-ss">Round 5</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Y Press</div><div class="ex-detail">15 reps · arms press out at Y angle · full overhead extension</div></div><span class="exbadge">4 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">Front V Rise</div><div class="ex-detail">15 reps · arms rise in a V shape out front</div></div><span class="exbadge">4 × 15</span></li>
+          <li class="exitem"><div class="exmarker mp">3</div><div class="ex-body"><div class="ex-name">Dumbbell Crossovers</div><div class="ex-detail">15 reps · cross in front of body at waist height</div></div><span class="exbadge">4 × 15</span></li>
+          <li class="exitem"><div class="exmarker mo">4</div><div class="ex-body"><div class="ex-name">High Knees</div><div class="ex-detail">60 reps</div></div><span class="exbadge">4 × 60</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">6</div>
+        <div class="rcard-info"><div class="rcard-title">Skull Crushers + Cross-Body Extensions</div><div class="rcard-meta">4 sets · bench work · 8–15 lbs</div></div>
+        <span class="rtag rtag-ss">Round 6</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Skull Crushers</div><div class="ex-detail">20 reps · lower slowly to forehead · explode up · elbows stay in</div></div><span class="exbadge">4 × 20</span></li>
+          <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">Cross-Body Tricep Extension</div><div class="ex-detail">20 reps each arm · DB across the chest · extend fully</div></div><span class="exbadge">4 × 20/arm</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">7</div>
+        <div class="rcard-info"><div class="rcard-title">Shoulder Shrug Circuit</div><div class="rcard-meta">1 set · heavy · flow all three directions without stopping</div></div>
+        <span class="rtag rtag-fn">Round 7</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mp">1</div><div class="ex-body"><div class="ex-name">Shoulder Shrugs — Forward</div><div class="ex-detail">30 seconds · roll shoulders forward</div></div><span class="exbadge">30 sec</span></li>
+          <li class="exitem"><div class="exmarker mp">2</div><div class="ex-body"><div class="ex-name">Shoulder Shrugs — Up</div><div class="ex-detail">30 seconds · straight up, squeeze at top</div></div><span class="exbadge">30 sec</span></li>
+          <li class="exitem"><div class="exmarker mp">3</div><div class="ex-body"><div class="ex-name">Shoulder Shrugs — Back</div><div class="ex-detail">30 seconds · roll back and squeeze · flow forward → up → back without stopping</div></div><span class="exbadge">30 sec</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fin-badge">🔥 Burn Finisher</div>
+  <div class="alert alert-o" style="margin-top:8px">
+    <div class="alert-title">Format</div>
+    Light weight · fast pace · Block A x4 then Block B x4 · no rest within blocks
+  </div>
+  <div class="rounds">
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">A</div>
+        <div class="rcard-info"><div class="rcard-title">Tri Press Down — Straight Bar + Seated V-Ups</div><div class="rcard-meta">×4 · light · fast pace</div></div>
+        <span class="rtag rtag-fn">Block A</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">1</div><div class="ex-body"><div class="ex-name">Tri Press Down — Straight Bar</div><div class="ex-detail">30 sec · light · fast pace · elbows pinned to sides</div></div><span class="exbadge">30 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Seated V-Ups</div><div class="ex-detail">25 reps</div></div><span class="exbadge">25 reps</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">🔁</span><div><div class="timer-lbl">Repeat</div><div class="timer-val">×4 rounds</div></div></div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">B</div>
+        <div class="rcard-info"><div class="rcard-title">Hammer Grip Press Down + Seated V-Ups</div><div class="rcard-meta">×4 · light · hammer or rope grip</div></div>
+        <span class="rtag rtag-fn">Block B</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">1</div><div class="ex-body"><div class="ex-name">Hammer Grip Tri Press Down or Rope</div><div class="ex-detail">30 sec · light · hammer or rope grip · fast pace</div></div><span class="exbadge">30 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Seated V-Ups</div><div class="ex-detail">25 reps</div></div><span class="exbadge">25 reps</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">🔁</span><div><div class="timer-lbl">Repeat</div><div class="timer-val">×4 rounds</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="coach-box">
+    <h3>🧠 DAM Coach Notes — Thursday</h3>
+    <ul>
+      <li>Shoulders 15–25 lbs · Rounds 5 and 6 drop to 8–15 lbs — lighter and stricter</li>
+      <li>Upright rows: elbows lead, stop at shoulder height — no higher</li>
+      <li>Face pulls are non-negotiable — they keep the rotator cuff healthy</li>
+      <li>This is a burner — light weight, fast pace, feel the pump</li>
+    </ul>
+  </div>
+  <div class="cooldown"><span class="ico">🚶</span><div><div class="cd-title">Cool Down — 10 Min Walk + Shoulder / Tricep Stretch</div><div class="cd-sub">Cross-body stretch · overhead tricep stretch · wrist flexors. Don't skip it.</div></div></div>
+</div>
+
+<!-- ════════════════ SATURDAY ════════════════ -->
+<div id="panel-saturday" class="panel">
+  <p class="ptitle">Saturday</p>
+  <p class="psub">Group Session · Full-Body Metabolic Circuit</p>
+
+  <div class="alert alert-o">
+    <div class="alert-title">Saturday Energy</div>
+    Full body, high energy, team accountability. This is the social session — push each other. No machines needed, just space and effort.
+  </div>
+
+  <div class="alert alert-p" style="margin-top:0">
+    <div class="alert-title">📹 Log On or Recording</div>
+    If you can't make it in person — log on live or catch the recording. No excuses. Show up one way or another.
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">🔥 Dynamic Warm-Up</div><div class="slabel-line"></div></div>
+  <div class="wu-block">
+    <div class="wu-header">
+      <div><div class="wu-header-title">Dynamic Warm-Up — Together</div><div class="wu-header-sub">Get loose, mobile, and primed — call it out as a group</div></div>
+      <span class="wu-rounds-badge">3 Rounds</span>
+    </div>
+    <div class="wu-cue">💬 Toes up · core tight · drive knees high</div>
+    <ul class="wu-list">
+      <li class="wu-row"><div class="wu-step">1</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knee Skips</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">2</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Jumping Jacks</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">3</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Forward Leg Swings</div><div class="wu-note">"Rockets"</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">4</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Shoulder Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">5</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Chest Press</div><div class="wu-note">Light DBs or bodyweight</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">6</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Cross-Body Arm Swings</div></div><div class="wu-reps">×20</div></li>
+      <li class="wu-row"><div class="wu-step">7</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Stretch</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">8</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Straight Leg Cross</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">9</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">Wide Stretch</div><div class="wu-note">L / R / Middle — 5 bounces each</div></div><div class="wu-reps">×5</div></li>
+      <li class="wu-row"><div class="wu-step">10</div><div class="wu-divider"></div><div class="wu-content"><div class="wu-ex">High Knees</div><div class="wu-note">Toes up · core tight · knees high</div></div><div class="wu-reps">×40</div></li>
+    </ul>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">🔁 Full-Body Circuit — 3–4 Rounds</div><div class="slabel-line"></div></div>
+  <div class="alert alert-p" style="margin-top:0">
+    <div class="alert-title">Format</div>
+    40 sec work / 20 sec rest · all stations in order · 90 sec rest between rounds · 3 rounds = ~30 min
+  </div>
+
+  <div class="rounds">
+    <div class="rcard open">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">1</div>
+        <div class="rcard-info"><div class="rcard-title">Full-Body — All 8 Stations</div><div class="rcard-meta">40 sec on / 20 sec rest · 3–4 rounds</div></div>
+        <span class="rtag rtag-cx">Circuit</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mo">1</div><div class="ex-body"><div class="ex-name">DB Squat to Press</div><div class="ex-detail">Squat deep, drive up, press overhead · one fluid movement · moderate weight</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">2</div><div class="ex-body"><div class="ex-name">Push-Ups (choice)</div><div class="ex-detail">Wide, diamond, or standard · all reps controlled · modify on knees if needed</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">3</div><div class="ex-body"><div class="ex-name">DB Romanian Deadlift</div><div class="ex-detail">Slow hinge · feel the hamstring stretch · moderate weight · quality over speed</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">4</div><div class="ex-body"><div class="ex-name">Bent-Over DB Row</div><div class="ex-detail">Both arms or alternating · elbows drive back · squeeze at top</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">5</div><div class="ex-body"><div class="ex-name">Lateral Raises</div><div class="ex-detail">Light DBs · 40 sec continuous · the burn is the point</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">6</div><div class="ex-body"><div class="ex-name">Reverse Lunges</div><div class="ex-detail">Alternating · step back, knee kisses floor · drive front foot to stand</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">7</div><div class="ex-body"><div class="ex-name">Hammer Curls to Press</div><div class="ex-detail">Curl up, rotate, press overhead · combo move · arms + shoulders</div></div><span class="exbadge">40 sec</span></li>
+          <li class="exitem"><div class="exmarker mo">8</div><div class="ex-body"><div class="ex-name">Plank Hold or Shoulder Taps</div><div class="ex-detail">40 sec · core braced · hips level · breathe steady · end of round</div></div><span class="exbadge">40 sec</span></li>
+        </ul>
+        <div class="timer-bar"><span class="timer-ico">⏱</span><div><div class="timer-lbl">Rest Between Rounds</div><div class="timer-val">90 sec · 3–4 rounds</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fin-badge">⚡ Group Finisher</div>
+  <div class="rounds">
+    <div class="rcard">
+      <div class="rcard-head" onclick="tog(this)">
+        <div class="rcard-num">F</div>
+        <div class="rcard-info"><div class="rcard-title">High Knees + Step-Up Partner Challenge</div><div class="rcard-meta">2 min on · 1 min rest · 2 rounds</div></div>
+        <span class="rtag rtag-fn">Finisher</span><span class="chev">▼</span>
+      </div>
+      <div class="rcard-body">
+        <ul class="exlist">
+          <li class="exitem"><div class="exmarker mg">A</div><div class="ex-body"><div class="ex-name">High Knees FAST</div><div class="ex-detail">2 min · max effort as a group · coach calls the pace</div></div><span class="exbadge">2 min</span></li>
+          <li class="exitem"><div class="exmarker mg">B</div><div class="ex-body"><div class="ex-name">Rest — Walk It Out</div><div class="ex-detail">60 seconds</div></div><span class="exbadge">60 sec</span></li>
+          <li class="exitem"><div class="exmarker mg">C</div><div class="ex-body"><div class="ex-name">Step-Ups — Fast, No Weight</div><div class="ex-detail">2 min · alternate legs · last push of the week · finish together</div></div><span class="exbadge">2 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="coach-box">
+    <h3>🧠 DAM Coach Notes — Saturday</h3>
+    <ul>
+      <li>Showing up Saturday is what separates the guys who do from the guys who talk</li>
+      <li>The group dynamic pushes everyone harder than they'd go alone — use that energy</li>
+      <li>Modify where needed — the movement matters more than the weight on Saturdays</li>
+      <li>Cool down as a group — it builds the habit and the culture</li>
+    </ul>
+  </div>
+  <div class="cooldown"><span class="ico">🚶</span><div><div class="cd-title">Group Cool Down — 10 Min Walk + Full Body Stretch</div><div class="cd-sub">Do it together. This is part of the session — not optional.</div></div></div>
+</div>
+
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function tog(head) {
+  head.parentElement.classList.toggle('open');
+}
+
+function switchCardio(type, btn) {
+  document.querySelectorAll('.cardio-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ctog-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('cardio-' + type).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Ensure overview is active on load
+document.addEventListener('DOMContentLoaded', function() {
+  // Make sure overview panel is shown
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const overview = document.getElementById('panel-overview');
+  const overviewBtn = document.querySelector('[data-tab=overview]');
+  if(overview) overview.classList.add('active');
+  if(overviewBtn) overviewBtn.classList.add('active');
+  // Open first round card in each panel
+  document.querySelectorAll('.panel').forEach(panel => {
+    const first = panel.querySelector('.rcard');
+    if(first) first.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
